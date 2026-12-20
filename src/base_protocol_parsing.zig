@@ -75,7 +75,7 @@ pub fn parseMessageFromReader(reader: *Io.Reader, mem_buffer: []u8, body_allocat
 
                 if (std.ascii.eqlIgnoreCase(length_field_name, field_name)) {
                     if (content_length != null) return error.ManyContentLengths;
-                    const cl: usize = parseContentLength(field_val);
+                    const cl: usize = try parseContentLength(field_val);
                     content_length = cl;
                     
                     if (cl > max_content_size) {
@@ -89,7 +89,6 @@ pub fn parseMessageFromReader(reader: *Io.Reader, mem_buffer: []u8, body_allocat
 
                 mem_idx = 0;
                 field_name = undefined;
-                field_val = undefined;
             },
             .read_content => {
                 const len = content_length orelse return error.MissingContentLength;
@@ -121,8 +120,8 @@ const ContentLengthError = error{ InvalidContentLength, ContentLengthOverflow };
 /// Parses a `Content-Length` field value. Requires all digits.
 /// Returns `error.InvalidContentLength` if non-digits or only whitespace is found and
 /// `error.ContentLengthOverflow` if the number does not fit in a `usize`.
-fn parseContentLength(value: []const u8) ContentLengthError!usize {
-    std.mem.trimEnd(u8, value, " \t");
+fn parseContentLength(v: []const u8) ContentLengthError!usize {
+    const value = std.mem.trimEnd(u8, v, " \t");
     if (value.len == 0) return error.InvalidContentLength;
 
     var n: usize = 0;

@@ -20,7 +20,7 @@ pub const Workload = struct {
         pub fn deinit(m: OutMessage, gpa: Allocator) void {
             gpa.free(m.payload);
         }
-    }
+    };
 };
 
 
