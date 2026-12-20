@@ -1,0 +1,5 @@
+[settings]
+show_hidden = false
+
+[ignore]
+zig-out/

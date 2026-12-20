@@ -1,0 +1,10 @@
+{
+	"features": [
+		{
+			"feature": "declarationProvider",
+			"description": "Provides a file name and location for the declaration of the used element",
+			"implemented_by": null,
+			"build": false,
+		}
+	]
+}
